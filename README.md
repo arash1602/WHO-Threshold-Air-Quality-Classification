@@ -168,6 +168,7 @@ Added for the resubmission. Every script reuses the same folds and saved predict
 | `revision_analyses.py` | From saved predictions: each pollutant separately, calendar-day windows, errors against distance from the limit, performance by calendar quarter, threshold transfer across cities (with oracle, prior-shift and short local re-tuning), and a parameter-budget analysis from the inner-validation scores. No data needed. | `tables/revision_analyses.json` |
 | `revision_exclusion.py` | How many label-complete windows the windowing rule drops, why, and their exceedance rate against the windows kept; share of usable windows reaching a test fold. Needs the dataset. | `tables/revision_exclusion.json` |
 | `revision_chrono.py` | Forward-in-time holdout within each city (50 / 15 / 35 % in time order, 48-hour gaps), for the networks (most frequently selected configuration) and the baselines. Needs the dataset; CPU is enough. | `tables/revision_chrono.json` |
+| `revision_regress_summary.py` | Regression networks against the classifiers on the same folds: mean AP, paired corrected t-test and Wilcoxon test, F2 at the WHO limit and at the tuned threshold, concentration MAE. No data needed. | `tables/revision_regress.json` |
 | `revision_tables.py`, `revision_figures.py` | LaTeX tables and the limit-distance figure from the outputs above. | `tables/rev_*.tex`, `figures/fig_limit_distance.*` |
 
 ```
@@ -177,6 +178,7 @@ python regress_refit.py                    # GPU
 python revision_exclusion.py
 python revision_chrono.py
 python revision_analyses.py
+python revision_regress_summary.py
 python revision_tables.py
 python revision_figures.py
 ```
