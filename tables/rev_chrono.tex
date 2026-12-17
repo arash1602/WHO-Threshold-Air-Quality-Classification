@@ -1,0 +1,37 @@
+\begin{table*}[!t]
+\caption{Forward-in-Time Holdout Within Each City: Test ROC-AUC (Blocked Cross-Validation in Parentheses)}
+\label{tab:chrono}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{llrcccccccc}
+\toprule
+ & & Train & \multicolumn{2}{c}{Prevalence} & & & & & \\
+\cmidrule(lr){4-5}
+$h$ & City & windows & Train & Test & LR & GBT & GRU & TCN & FUSION \\
+\midrule
+1 & Antwerp & 6\,955 & 0.281 & 0.392 & 0.858 (0.850) & 0.800 (0.784) & 0.890 (0.858) & 0.817 (0.872) & 0.857 (0.864) \\
+ & Oslo & 2\,867 & 0.002 & 0.135 & 0.726 (0.912) & 0.650 (0.914) & 0.802 (0.901) & 0.794 (0.923) & 0.829 (0.916) \\
+ & Zagreb & 2\,085 & 0.057 & 0.437 & 0.863 (0.904) & 0.827 (0.895) & 0.857 (0.915) & 0.876 (0.918) & 0.877 (0.931) \\
+\addlinespace[2pt]
+12 & Antwerp & 6\,922 & 0.283 & 0.388 & 0.823 (0.780) & 0.793 (0.786) & 0.839 (0.853) & 0.821 (0.863) & 0.791 (0.835) \\
+ & Oslo & 2\,843 & 0.004 & 0.132 & 0.915 (0.902) & 0.657 (0.913) & 0.861 (0.903) & 0.749 (0.934) & 0.787 (0.932) \\
+ & Zagreb & 2\,075 & 0.057 & 0.437 & 0.814 (0.893) & 0.816 (0.908) & 0.834 (0.922) & 0.885 (0.929) & 0.869 (0.926) \\
+\addlinespace[2pt]
+24 & Antwerp & 6\,885 & 0.284 & 0.397 & 0.732 (0.680) & 0.734 (0.726) & 0.782 (0.757) & 0.801 (0.768) & 0.732 (0.767) \\
+ & Oslo & 2\,810 & 0.014 & 0.134 & 0.853 (0.832) & 0.581 (0.817) & 0.835 (0.812) & 0.746 (0.825) & 0.629 (0.828) \\
+ & Zagreb & 2\,065 & 0.056 & 0.444 & 0.757 (0.885) & 0.735 (0.901) & 0.787 (0.910) & 0.768 (0.905) & 0.773 (0.907) \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\par
+\parbox{\textwidth}{\footnotesize
+Each city's usable windows in time order: the first 50\,\% train, the next 15\,\% validate (early
+stopping and the $F_2$ threshold) and the last 35\,\% test, with 48-hour gaps between them. The test
+periods begin between 6 December 2020 and 22 January 2021. The networks use the configuration
+most often selected for that city by the nested search; the baselines select theirs on the
+validation split. In parentheses, the ROC-AUC of the blocked cross-validation's test predictions
+for the same city, pooled over its five outer folds. ROC-AUC is shown because the test prevalence
+of the two designs differs; one training run per cell, without intervals.}
+\end{table*}

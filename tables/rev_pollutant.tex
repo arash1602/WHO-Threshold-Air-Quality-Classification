@@ -1,0 +1,31 @@
+\begin{table*}[!t]
+\caption{Each Pollutant Separately: Prevalence and Average Precision Against the Single-Pollutant Labels}
+\label{tab:pollutant}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccccccccc}
+\toprule
+ & \multicolumn{2}{c}{Prevalence} & $PM_{10}$-only & \multicolumn{4}{c}{AP against the $PM_{2.5}$ label} & \multicolumn{4}{c}{AP against the $PM_{10}$ label} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-8}\cmidrule(lr){9-12}
+$h$ & $PM_{2.5}$ & $PM_{10}$ & (\% of pos.) & TCN & GRU & FUSION & LR & TCN & GRU & FUSION & LR \\
+\midrule
+\multicolumn{12}{l}{\textit{Within city}} \\
+1 & 0.262 & 0.062 & 1.7 & 0.768 & 0.727 & 0.714 & 0.723 & 0.416 & 0.408 & 0.393 & 0.324 \\
+12 & 0.265 & 0.070 & 1.7 & 0.721 & 0.704 & 0.707 & 0.655 & 0.379 & 0.374 & 0.369 & 0.334 \\
+24 & 0.270 & 0.077 & 1.7 & 0.639 & 0.635 & 0.609 & 0.589 & 0.286 & 0.324 & 0.278 & 0.255 \\
+\multicolumn{12}{l}{\textit{Leave one city out}} \\
+1 & 0.242 & 0.057 & 1.8 & 0.627 & 0.656 & 0.635 & 0.502 & 0.211 & 0.236 & 0.154 & 0.171 \\
+12 & 0.243 & 0.057 & 1.9 & 0.623 & 0.627 & 0.604 & 0.461 & 0.229 & 0.209 & 0.185 & 0.141 \\
+24 & 0.248 & 0.059 & 1.9 & 0.529 & 0.574 & 0.476 & 0.462 & 0.141 & 0.177 & 0.137 & 0.114 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\par
+\parbox{\textwidth}{\footnotesize
+The models are those of the main results, trained on the combined label; each column scores
+their unchanged outputs against the exceedance of one pollutant's WHO limit alone. Prevalence
+is pooled over the test windows of all folds; AP is the mean over folds. \emph{$PM_{10}$-only}
+is the share of positive windows in which only the $PM_{10}$ limit is exceeded.}
+\end{table*}

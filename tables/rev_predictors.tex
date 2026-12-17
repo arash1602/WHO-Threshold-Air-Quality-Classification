@@ -1,0 +1,35 @@
+\begin{table*}[!t]
+\caption{Classifiers, Regressors and Light Nonlinear Models: Mean Test Average Precision}
+\label{tab:predictors}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Within city (15 folds)} & \multicolumn{3}{c}{Leave one city out (3 folds)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Predictor (parameters) & $h=1$ & $h=12$ & $h=24$ & $h=1$ & $h=12$ & $h=24$ \\
+\midrule
+Logistic regression on window means (6) & 0.693 & 0.684 & 0.605 & 0.498 & 0.460 & 0.467 \\
+Logistic regression on 30 window statistics (31) & 0.713 & 0.698 & 0.636 & 0.553 & 0.529 & 0.513 \\
+Additive spline logistic regression (211) & 0.706 & 0.686 & 0.629 & 0.618 & 0.487 & 0.461 \\
+Gradient-boosted trees, classifier & 0.680 & 0.664 & 0.635 & 0.591 & 0.522 & 0.492 \\
+Linear calibration + WHO rule (12) & 0.625 & 0.622 & 0.602 & 0.521 & 0.471 & 0.374 \\
+Gradient-boosted trees, regression + WHO rule & 0.712 & 0.726 & 0.657 & 0.636 & 0.577 & 0.498 \\
+\addlinespace[2pt]
+GRU, classifier & 0.742 & 0.732 & 0.653 & 0.630 & 0.606 & 0.560 \\
+TCN, classifier & 0.747 & 0.765 & 0.655 & 0.605 & 0.603 & 0.517 \\
+FUSION, classifier & 0.747 & 0.750 & 0.633 & 0.609 & 0.584 & 0.471 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\par
+\parbox{\textwidth}{\footnotesize
+Unweighted means of the per-fold average precision. Every predictor is selected by the same
+inner-fold procedure and scored on the same test windows. Regression + WHO rule: the model
+predicts $\log(1+x)$ of both reference 24-hour means and is ranked by the predicted exceedance
+ratio $\max(\hat C_{2.5}/15,\ \hat C_{10}/45)$. The regression networks reuse each fold's
+selected classifier configuration, with a two-unit output and a squared-error loss, and are not
+re-tuned. The logistic regressions on window statistics use the same 30 statistics as the
+trees; the spline version expands each into seven cubic B-spline bases.}
+\end{table*}

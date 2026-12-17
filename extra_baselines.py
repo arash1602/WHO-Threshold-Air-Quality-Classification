@@ -21,6 +21,10 @@ Predictors
               log(1 + reference 24 h mean) for each pollutant on the five window
               means (the classic linear LCS calibration), then the WHO rule on the
               calibrated estimates: score = max(PM2.5 / 15, PM10 / 45).
+    reg_gbm   Regression then threshold, gradient-boosted trees (added in the second
+              revision): the same trees and grid as ``gbm``, trained as regressors of
+              log(1 + reference 24 h mean) per pollutant on the 30 window statistics,
+              then the WHO rule on the estimates, as ``reg_lin``.
     logreg    The paper's logistic regression, recomputed here so its per-window
               test scores can be saved for the bootstrap; its average precision is
               checked against the shipped ``baselines_ctx24.json``.
@@ -203,7 +207,8 @@ def run(design, data_dir, horizon, out_dir):
         scores = {}
         families = {"logreg": (fit_logreg, [dict(C=c) for c in nb.LR_C_GRID]),
                     "gbm": (fit_gbm, GBM_GRID),
-                    "reg_lin": (make_reg("lin", test_ds), RIDGE_GRID)}
+                    "reg_lin": (make_reg("lin", test_ds), RIDGE_GRID),
+                    "reg_gbm": (make_reg("gbm", test_ds), GBM_GRID)}
         for name, (fit, grid) in families.items():
             row[name], scores[name] = select_and_score(fit, grid, inner, refit, test)
         np.savez_compressed(os.path.join(pred_dir, f"{spec.outer_id}.npz"),

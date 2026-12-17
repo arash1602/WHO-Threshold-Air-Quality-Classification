@@ -155,3 +155,30 @@ python revision_numbers.py
 ```
 
 `make_figures.py` also had a bug fix: the prevalence figure's panels share one x-axis, and each panel used to set its own limit, so the last panel's range clipped high-prevalence folds (Zagreb-b1, prevalence 0.58) from the others.
+
+## Resubmission analyses (second round)
+
+Added for the resubmission. Every script reuses the same folds and saved predictions; none changes a result of the main tables.
+
+| Script | What it adds | Output |
+| --- | --- | --- |
+| `extra_baselines.py --horizon H` | Now also a gradient-boosted-tree regressor of both reference 24-hour means followed by the WHO rule (`reg_gbm`). The other families reproduce the earlier scores exactly. | `tuning_results/h<H>/extra_preds/` |
+| `regress_refit.py` | The selected GRU, TCN and FUSION configuration of every outer fold retrained as a regressor of `log(1+x)` of both reference means, then ranked by the predicted exceedance ratio. No new search. GPU recommended; see RUN_REGRESSION.md. | `regress_results/` |
+| `revision_light.py --horizon H` | Logistic regression on the 30 window statistics, and an additive cubic-spline logistic regression on them, under the same nested selection. CPU only. | `tuning_results/h<H>/extra_preds_light/`, `light_baselines_ctx24.json` |
+| `revision_analyses.py` | From saved predictions: each pollutant separately, calendar-day windows, errors against distance from the limit, performance by calendar quarter, threshold transfer across cities (with oracle, prior-shift and short local re-tuning), and a parameter-budget analysis from the inner-validation scores. No data needed. | `tables/revision_analyses.json` |
+| `revision_exclusion.py` | How many label-complete windows the windowing rule drops, why, and their exceedance rate against the windows kept; share of usable windows reaching a test fold. Needs the dataset. | `tables/revision_exclusion.json` |
+| `revision_chrono.py` | Forward-in-time holdout within each city (50 / 15 / 35 % in time order, 48-hour gaps), for the networks (most frequently selected configuration) and the baselines. Needs the dataset; CPU is enough. | `tables/revision_chrono.json` |
+| `revision_tables.py`, `revision_figures.py` | LaTeX tables and the limit-distance figure from the outputs above. | `tables/rev_*.tex`, `figures/fig_limit_distance.*` |
+
+```
+python extra_baselines.py --horizon 1      # repeat for 12 and 24
+python revision_light.py --horizon 1       # repeat for 12 and 24
+python regress_refit.py                    # GPU
+python revision_exclusion.py
+python revision_chrono.py
+python revision_analyses.py
+python revision_tables.py
+python revision_figures.py
+```
+
+With several CPU jobs on one machine, set `OMP_NUM_THREADS=1` for each; otherwise the OpenMP thread pools of scikit-learn and PyTorch compete and slow every job many times over.

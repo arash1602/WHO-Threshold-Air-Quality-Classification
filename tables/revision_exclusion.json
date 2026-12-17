@@ -1,0 +1,189 @@
+{
+ "devices": {
+  "Antwerp": {
+   "files": 34,
+   "without_colocated_reference": 0,
+   "used": 34
+  },
+  "Oslo": {
+   "files": 33,
+   "without_colocated_reference": 0,
+   "used": 33
+  },
+  "Zagreb": {
+   "files": 17,
+   "without_colocated_reference": 0,
+   "used": 17
+  }
+ },
+ "hours": {
+  "Antwerp": {
+   "span": 314597,
+   "inputs_ok": 306011,
+   "ref_ok": 174838,
+   "both_ok": 173709
+  },
+  "Oslo": {
+   "span": 189525,
+   "inputs_ok": 156881,
+   "ref_ok": 78526,
+   "both_ok": 76585
+  },
+  "Zagreb": {
+   "span": 132262,
+   "inputs_ok": 113588,
+   "ref_ok": 55610,
+   "both_ok": 52657
+  }
+ },
+ "windows": {
+  "Antwerp": {
+   "h1": {
+    "candidates": 313781,
+    "usable": 166432,
+    "inputs_only": 5570,
+    "label_only": 129764,
+    "both": 12015
+   },
+   "h12": {
+    "candidates": 313407,
+    "usable": 165671,
+    "inputs_only": 6023,
+    "label_only": 130151,
+    "both": 11562
+   },
+   "h24": {
+    "candidates": 312999,
+    "usable": 164804,
+    "inputs_only": 6552,
+    "label_only": 130610,
+    "both": 11033
+   }
+  },
+  "Oslo": {
+   "h1": {
+    "candidates": 188733,
+    "usable": 67698,
+    "inputs_only": 3945,
+    "label_only": 79708,
+    "both": 37382
+   },
+   "h12": {
+    "candidates": 188370,
+    "usable": 67084,
+    "inputs_only": 4284,
+    "label_only": 79959,
+    "both": 37043
+   },
+   "h24": {
+    "candidates": 187974,
+    "usable": 66367,
+    "inputs_only": 4701,
+    "label_only": 80280,
+    "both": 36626
+   }
+  },
+  "Zagreb": {
+   "h1": {
+    "candidates": 131854,
+    "usable": 49637,
+    "inputs_only": 4454,
+    "label_only": 56615,
+    "both": 21148
+   },
+   "h12": {
+    "candidates": 131667,
+    "usable": 49448,
+    "inputs_only": 4478,
+    "label_only": 56628,
+    "both": 21113
+   },
+   "h24": {
+    "candidates": 131463,
+    "usable": 49229,
+    "inputs_only": 4517,
+    "label_only": 56655,
+    "both": 21062
+   }
+  }
+ },
+ "selection": {
+  "Antwerp": {
+   "included_windows": 164804,
+   "included_pos_rate": 0.320799252445329,
+   "included_mean_pm25": 13.63600932941157,
+   "excluded_label_complete_windows": 6552,
+   "excluded_pos_rate": 0.4107142857142857,
+   "excluded_mean_pm25": 15.321295106206597
+  },
+  "Oslo": {
+   "included_windows": 66367,
+   "included_pos_rate": 0.06756369882622387,
+   "included_mean_pm25": 5.9157608636913395,
+   "excluded_label_complete_windows": 4701,
+   "excluded_pos_rate": 0.2758987449478834,
+   "excluded_mean_pm25": 11.30145974919313
+  },
+  "Zagreb": {
+   "included_windows": 49229,
+   "included_pos_rate": 0.2759552296410652,
+   "included_mean_pm25": 12.490838701993777,
+   "excluded_label_complete_windows": 4517,
+   "excluded_pos_rate": 0.5773743635156077,
+   "excluded_mean_pm25": 19.667959102554327
+  }
+ },
+ "test_coverage": {
+  "h1": {
+   "Antwerp": {
+    "usable_windows": 14014,
+    "in_some_test_fold": 11954,
+    "share_tested": 0.8530041387184244
+   },
+   "Oslo": {
+    "usable_windows": 5777,
+    "in_some_test_fold": 4176,
+    "share_tested": 0.7228665397265016
+   },
+   "Zagreb": {
+    "usable_windows": 4199,
+    "in_some_test_fold": 3549,
+    "share_tested": 0.8452012383900929
+   }
+  },
+  "h12": {
+   "Antwerp": {
+    "usable_windows": 13953,
+    "in_some_test_fold": 10944,
+    "share_tested": 0.7843474521608256
+   },
+   "Oslo": {
+    "usable_windows": 5730,
+    "in_some_test_fold": 3877,
+    "share_tested": 0.6766143106457243
+   },
+   "Zagreb": {
+    "usable_windows": 4182,
+    "in_some_test_fold": 3319,
+    "share_tested": 0.7936394069823051
+   }
+  },
+  "h24": {
+   "Antwerp": {
+    "usable_windows": 13883,
+    "in_some_test_fold": 9883,
+    "share_tested": 0.7118778362025499
+   },
+   "Oslo": {
+    "usable_windows": 5671,
+    "in_some_test_fold": 3726,
+    "share_tested": 0.657026979368718
+   },
+   "Zagreb": {
+    "usable_windows": 4162,
+    "in_some_test_fold": 2977,
+    "share_tested": 0.7152811148486304
+   }
+  }
+ }
+}
